@@ -7,6 +7,11 @@
   "outputDirectory": ".next",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://dayonecitizen.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "destination": "https://dayonecitizen.com/",
       "permanent": true
