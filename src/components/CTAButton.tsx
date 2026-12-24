@@ -1,7 +1,9 @@
 ﻿'use client';
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { getRotatedReferralUrl, FALLBACK_REFERRAL_URL } from '@/lib/referral-rotator';
+
+const noopSubscribe = () => () => {};
 
 type CTAButtonProps = {
   children?: React.ReactNode;
@@ -14,8 +16,9 @@ export function CTAButton({
   className = '',
   trackingLabel,
 }: CTAButtonProps) {
-  const [href, setHref] = useState(FALLBACK_REFERRAL_URL);
-  useEffect(() => { setHref(getRotatedReferralUrl()); }, []);
+  // Referral URL is read on the client after hydration; the server snapshot keeps
+  // the server-rendered HTML and hydration in agreement.
+  const href = useSyncExternalStore(noopSubscribe, getRotatedReferralUrl, () => FALLBACK_REFERRAL_URL);
 
   const linkRef = useRef<HTMLAnchorElement>(null);
   const impressionFired = useRef(false);
